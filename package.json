@@ -8,11 +8,14 @@
     "coverage": "hardhat coverage",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "deploy:hardhat": "hardhat run scripts/deploy.js",
+    "deploy:base-sepolia": "hardhat run scripts/deploy.js --network base-sepolia",
+    "verify:base-sepolia": "hardhat verify --network base-sepolia",
     "gas": "REPORT_GAS=true hardhat test"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "@openzeppelin/contracts": "^5.0.2",
+    "dotenv": "^18.0.10",
     "hardhat": "^2.22.0",
     "solc": "^0.8.26"
   }

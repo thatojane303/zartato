@@ -20,3 +20,18 @@ npm install
 npm run build
 npm test
 ```
+
+## Base Sepolia deployment
+
+Copy `.env.example` to `.env`, set a funded Base Sepolia deployer key, and use:
+
+```sh
+npm run deploy:base-sepolia
+npm run verify:base-sepolia -- <DEPLOYED_ZRT_ADDRESS>
+```
+
+Base Sepolia:
+
+- Chain ID: `84532`
+- RPC: `https://sepolia.base.org` (or `BASE_SEPOLIA_RPC_URL`)
+- Explorer: `https://sepolia.basescan.org`
