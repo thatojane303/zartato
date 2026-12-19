@@ -56,4 +56,50 @@ describe("ZRT", function () {
 
     expect(await zrt.totalSupply()).to.equal(supply);
   });
+
+  it("supports exact-balance and boundary transfers", async function () {
+    const { zrt, deployer, recipient } = await deployFixture();
+    const supply = await zrt.totalSupply();
+
+    await zrt.transfer(recipient.address, 0);
+    await zrt.transfer(recipient.address, supply);
+
+    expect(await zrt.balanceOf(deployer.address)).to.equal(0);
+    expect(await zrt.balanceOf(recipient.address)).to.equal(supply);
+  });
+
+  it("preserves supply across randomized transfer sequences", async function () {
+    const { zrt, deployer, recipient, other } = await deployFixture();
+    const supply = await zrt.totalSupply();
+    let seed = 123456789;
+
+    for (let i = 0; i < 50; i += 1) {
+      seed = (seed * 1103515245 + 12345) >>> 0;
+      const holder = i % 2 === 0 ? deployer : recipient;
+      const destination = i % 2 === 0 ? recipient.address : other.address;
+      const balance = await zrt.balanceOf(holder.address);
+      const amount = BigInt(seed) % (balance + 1n);
+
+      await zrt.connect(holder).transfer(destination, amount);
+      expect(await zrt.totalSupply()).to.equal(supply);
+    }
+  });
+
+  it("deploys ZRT to the expected fixed-supply state", async function () {
+    const { deployZRT } = require("../scripts/deploy");
+    const zrt = await deployZRT();
+    const [deployer] = await ethers.getSigners();
+
+    expect(await zrt.getAddress()).to.properAddress;
+    expect(await zrt.totalSupply()).to.equal(await zrt.FIXED_SUPPLY());
+    expect(await zrt.balanceOf(deployer.address)).to.equal(await zrt.FIXED_SUPPLY());
+  });
+
+  it("records an expected-bounds transfer gas cost", async function () {
+    const { zrt, recipient } = await deployFixture();
+    const tx = await zrt.transfer(recipient.address, ethers.parseEther("1"));
+    const receipt = await tx.wait();
+
+    expect(receipt.gasUsed).to.be.lessThan(100_000);
+  });
 });
