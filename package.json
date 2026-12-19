@@ -1,0 +1,15 @@
+{
+  "name": "zartato",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "solcjs --base-path . --include-path node_modules --bin --abi contracts/ZRT.sol",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.0.2",
+    "hardhat": "^2.22.0"
+  }
+}
